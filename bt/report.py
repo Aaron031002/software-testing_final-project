@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 from statistics import mean
 
+from bt.classified import equivalent
 from bt.targets import CORE_MODULES
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -44,14 +45,23 @@ def llm_cost() -> dict[str, tuple[int, int]]:
     return cost
 
 
+def killable_score(result: dict, equal: set[str]) -> float:
+    """Percent killed of the mutants not classified as equivalent."""
+    m = result["mutation"]
+    alive = [x for x in m["survivors"] if x not in equal]
+    total = m["overall"]["total"] - len(equal)
+    return 100 * (total - len(alive)) / total
+
+
 def main() -> None:
+    equal = equivalent()
     cost = llm_cost()
     head = ("| 組別 | 測試數 | 無效測試 % | 分支覆蓋率 % | 突變分數 % | 綁死實作的測試數 "
-            "| 排除後突變分數 % | LLM 呼叫 | 輸出 token（約） |")
+            "| 排除後突變分數 % | 再去除等價突變 % | LLM 呼叫 | 輸出 token（約） |")
     lines = ["# 結果總表", "",
              "由 `python -m bt.report` 產生。LLM 各組是 3 次重複的平均（最小–最大）。"
              "D 各輪的測試是累積的；呼叫次數與 token 是該步驟本身、3 次重複合計（D 另需先有 C）。", "",
-             head, "| --- |" + " --- |" * 8]
+             head, "| --- |" + " --- |" * 9]
     modules = ["", "## 各模組突變分數 %（排除綁死實作的測試）", "",
                "| 組別 | " + " | ".join(CORE_MODULES) + " |", "| --- |" + " --- |" * len(CORE_MODULES)]
     for label, suites, key in GROUPS:
@@ -67,6 +77,7 @@ def main() -> None:
             spread([100 * r["mutation"]["overall"]["score"] for r in full]),
             spread([r["coupled"] for r in fair], 0),
             spread([100 * r["mutation"]["overall"]["score"] for r in fair]),
+            spread([killable_score(r, equal) for r in fair]),
             str(calls) if key else "–", f"{tokens:,}" if key else "–",
         ]) + " |")
         modules.append(f"| {label} | " + " | ".join(

@@ -1,0 +1,26 @@
+function,mutants,verdict,reason
+strutils.args2cmd,3 4,equivalent,needquote 的初始值在迴圈第一步就被覆寫；args 為空時不會用到
+strutils.ellipsize,15,equivalent,rfind 的起點 None 與 0 相同
+strutils.ellipsize,22,equivalent,只在唯一的空白位於索引 0 時不同；兩種結果（0 與 -1）都走 cut_at <= 0 的硬切
+strutils.ellipsize,25,equivalent,cut_at 為 0 時 end 為 0，最後由 if not end 回傳同樣的硬切結果
+strutils.ellipsize,46 47 49,equivalent,text[end] 一開始是空白，之後是剛去掉的空白或標點，永遠不是數字，所以整個小數點條件恆為真（等於死碼）
+strutils.format_int_list,19 41,equivalent,delta 等於 1 的情況已由前一個分支處理
+strutils.format_int_list,49,equivalent,長度等於 1 的情況已由前一個 if 處理
+strutils.pluralize,18 31,equivalent,word 已轉小寫，大寫 X 不可能出現；空字串在兩者中都成立
+strutils.singularize,27,equivalent,同上，word 已轉小寫
+strutils.singularize,16,equivalent,該分支的字長固定為 2，word[:-1] 與 word[:1] 相同
+timeutils.daterange,66,equivalent,None 與 False 在 while not 中相同
+timeutils.daterange,68,equivalent,只影響 start 等於 stop；兩組比較運算子在該處結果相同，之後由距離檢查終止
+timeutils.daterange,87,equivalent,probe 等於 start 時前面已拋出 ValueError
+timeutils.daterange,89,equivalent,同一條件已要求 start 不等於 stop
+timeutils.daterange,106,equivalent,距離相等只發生在剛好對稱越過 stop（finished 已終止）或沒有移動（前面已拋錯）
+timeutils.decimal_relative_time,6,under-tested,datetime.now(None) 是本機時間，不是 UTC；本機時區不是 UTC 時結果不同。差分輸入沒有涵蓋 other=None，屬人工判斷
+timeutils.isoparse,13 21 34,equivalent,後續只取固定位置的切片，小數秒部分不會被讀到
+timeutils.isoparse,69,equivalent,補到 7 位後仍只取前 6 位
+timeutils.parse_timedelta,17 18 19 20,under-tested,輸入「+ 6h」會走到這個分支（差分檢查已證明），測試沒有檢查錯誤訊息。這也是 F8 的位置
+timeutils.relative_time,10,equivalent,cardinalize 的預設值就是 True
+urlutils.find_all_links,28,equivalent,正規表示式的第 1 組涵蓋整個比對結果
+urlutils.parse_url,6 7 8 9,equivalent,_URL_RE 的每一段都可省略且沒有結尾錨點，任何字串都會比對成功，錯誤分支走不到
+urlutils.unquote,2 10,equivalent,編解碼名稱不分大小寫
+urlutils.unquote_to_bytes,6,equivalent,編解碼名稱不分大小寫
+urlutils.URL.get_authority,25 27,equivalent,編解碼名稱不分大小寫
