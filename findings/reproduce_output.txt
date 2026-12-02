@@ -1,0 +1,18 @@
+F1 find_all_links('www.a.com see www.b.com', with_text=True, default_scheme=False)
+    -> ['www.a.com', ' see www.b.com']
+F2 parse_timedelta('5 months')
+    -> datetime.timedelta(seconds=300)
+F2 parse_timedelta('5 decades')
+    -> datetime.timedelta(days=5)
+F3 parse_timedelta('1h 1h')
+    -> datetime.timedelta(seconds=3600)
+F4 parse_timedelta('1h junk')
+    -> datetime.timedelta(seconds=3600)
+F5 relative_time(now - 59.9s, now)
+    -> '60 seconds ago'
+F5 relative_time(now - 23h59m, now)
+    -> '24 hours ago'
+F6 register_scheme('btdemo', default_port=1234); URL('btdemo://host/').default_port
+    -> None
+F7 unwrap_text('a\n\n\nb', ending=None)
+    -> ['a', '', 'b']

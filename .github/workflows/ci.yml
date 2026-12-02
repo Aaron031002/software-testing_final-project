@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: bash scripts/setup_wsl.sh
+      - run: bash scripts/fetch_upstream.sh
+      - name: Tooling tests
+        run: bash scripts/py.sh -m pytest -q tests_tooling
+      - name: Property tests
+        run: bash scripts/property_tests.sh
+      - name: Coverage and mutation score of boltons' own tests on the targets
+        run: bash scripts/py.sh -m bt.measure baseline
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results
+          path: results/arms

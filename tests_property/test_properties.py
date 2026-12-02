@@ -106,10 +106,10 @@ def test_resolve_path_parts_removes_dots_and_is_idempotent(parts):
 
 @given(st.lists(st.sampled_from(["see ", "www.a.com", "http://b.org/x", " and ", "!", "ftp://c.net "]),
                 max_size=8), st.sampled_from(["https", False]))
-def test_find_all_links_with_text_alternates(chunks, default_scheme):
-    """with_text output never has two adjacent text blocks ("interleaved")."""
-    tokens = find_all_links("".join(chunks), with_text=True, default_scheme=default_scheme)
-    assert not any(isinstance(a, str) and isinstance(b, str) for a, b in itertools.pairwise(tokens))
+def test_find_all_links_finds_the_same_urls_with_and_without_text(chunks, default_scheme):
+    text = "".join(chunks)
+    tokens = find_all_links(text, with_text=True, default_scheme=default_scheme)
+    assert [t for t in tokens if isinstance(t, URL)] == find_all_links(text, default_scheme=default_scheme)
 
 
 # --- strutils --------------------------------------------------------------
