@@ -1,0 +1,36 @@
+........................................................................ [ 11%]
+........................................................................ [ 23%]
+.................................................................. [ 33%]
+........................................................ [ 42%]
+........................................................................ [ 54%]
+........................................................................ [ 66%]
+........................................................................ [ 77%]
+........................................................................ [ 89%]
+...................................................................      [100%]
+=============================== warnings summary ===============================
+tests/test_funcutils_fb_py3.py::test_wraps_async
+  /home/aaron/boltons-testing-work/boltons/tests/test_funcutils_fb_py3.py:267: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    assert asyncio.iscoroutinefunction(f)
+
+tests/test_funcutils_fb_py3.py::test_wraps_async
+  /home/aaron/boltons-testing-work/boltons/tests/test_funcutils_fb_py3.py:271: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    assert asyncio.iscoroutinefunction(f2)
+
+tests/test_ioutils.py::TestMultiFileReader::test_open
+  /home/aaron/boltons-testing-work/boltons/tests/test_ioutils.py:635: DeprecationWarning: codecs.open() is deprecated. Use open() instead.
+    utf8_file_str = codecs.open(CUR_FILE_PATH, encoding='utf8').read()
+
+tests/test_ioutils.py::TestMultiFileReader::test_open
+  /home/aaron/boltons-testing-work/boltons/tests/test_ioutils.py:636: DeprecationWarning: codecs.open() is deprecated. Use open() instead.
+    f1, f2 = (codecs.open(CUR_FILE_PATH, encoding='utf8'),
+
+tests/test_ioutils.py::TestMultiFileReader::test_open
+  /home/aaron/boltons-testing-work/boltons/tests/test_ioutils.py:637: DeprecationWarning: codecs.open() is deprecated. Use open() instead.
+    codecs.open(CUR_FILE_PATH, encoding='utf8'))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.4-final-0 ________________
+
+Coverage JSON written to file /mnt/d/Tools/Claude/Default_working_dir/Test/boltons-testing/results/baseline/tests_only.json
+621 passed, 5 warnings, 22 subtests passed in 4.04s

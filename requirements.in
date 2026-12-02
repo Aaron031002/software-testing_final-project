@@ -1,0 +1,5 @@
+pytest>=8
+pytest-cov
+coverage[toml]
+hypothesis
+mutmut>=3
