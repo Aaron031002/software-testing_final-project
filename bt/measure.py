@@ -1,6 +1,7 @@
 """Measure one test suite: invalid tests, branch coverage, mutation score.
 
     python -m bt.measure B/rep1 [C/rep1 ...]   # suite ids, see generate.suite_files
+    python -m bt.measure --decoupled B/rep1 ...  # without tests tied to the implementation
 
 Invalid tests (RQ2) are judged on the unmodified boltons, over three runs:
     error   the file does not import, so all its tests are lost
@@ -22,6 +23,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from bt import mutation
+from bt.coupled import coupled_tests
 from bt.generate import suite_files
 from bt.targets import CORE_MODULES, load_targets
 
@@ -87,7 +89,7 @@ def coverage_of_targets(data: dict) -> dict:
     return {"overall": total, "modules": per_module}
 
 
-def measure(suite: str, files: list[Path], mutate: bool = True) -> dict:
+def measure(suite: str, files: list[Path], mutate: bool = True, decoupled: bool = False) -> dict:
     cwd = Path(tempfile.mkdtemp(prefix="suite-"))
     try:
         shutil.copytree(mutation.WORK / "boltons/boltons", cwd / "boltons",
@@ -101,7 +103,13 @@ def measure(suite: str, files: list[Path], mutate: bool = True) -> dict:
         broken_files = [t for t, why in invalid.items() if "::" not in t]
         for name in broken_files:
             (cwd / "tests" / name).unlink()
-        (cwd / "tests/invalid.json").write_text(json.dumps(sorted(invalid)))
+        coupled = set()
+        for f in files:
+            if f.name not in broken_files:
+                names = coupled_tests(f.read_text(encoding="utf-8"))
+                coupled |= {t for t in tests if t.split("[")[0] in {f"{f.name}::{n}" for n in names}}
+        skip = set(invalid) | (coupled if decoupled else set())
+        (cwd / "tests/invalid.json").write_text(json.dumps(sorted(skip)))
         (cwd / "tests/conftest.py").write_text(DESELECT)
         clean = run_once(cwd, ["--cov=boltons", "--cov-branch", "--cov-report=json:cov.json"])
         bad = {t: o for t, o in clean.items() if o not in ("passed", "skipped")}
@@ -113,6 +121,8 @@ def measure(suite: str, files: list[Path], mutate: bool = True) -> dict:
             "invalid": len(invalid),
             "invalid_rate": round(len(invalid) / len(tests), 4) if tests else None,
             "invalid_tests": dict(sorted(invalid.items())),
+            "coupled": len(coupled),
+            "coupled_excluded": decoupled,
             "coverage": coverage_of_targets(json.loads((cwd / "cov.json").read_text())),
         }
         if mutate:
@@ -128,7 +138,9 @@ def measure(suite: str, files: list[Path], mutate: bool = True) -> dict:
 
 
 def main() -> None:
-    for suite in sys.argv[1:]:
+    args = sys.argv[1:]
+    decoupled = "--decoupled" in args
+    for suite in [a for a in args if a != "--decoupled"]:
         if suite == "baseline":
             files = sorted((mutation.WORK / "boltons/tests").glob("test_*.py"))
             files = [f for f in files if f.stem.removeprefix("test_") in CORE_MODULES]
@@ -136,12 +148,13 @@ def main() -> None:
             files = suite_files(suite)
         if not files:
             raise SystemExit(f"{suite}: no test files")
-        result = measure(suite, files)
-        out = ROOT / f"results/arms/{suite}.json"
+        result = measure(suite, files, decoupled=decoupled)
+        out = ROOT / f"results/{'decoupled' if decoupled else 'arms'}/{suite}.json"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         m = result["mutation"]["overall"]
-        print(f"{suite}: {result['tests']} tests, {result['invalid']} invalid, branches "
+        print(f"{suite}: {result['tests']} tests, {result['invalid']} invalid, "
+                  f"{result['coupled']} coupled, branches "
               f"{result['coverage']['overall']['percent']}%, mutants {m['killed']}/{m['total']} = {m['score']}")
 
 
