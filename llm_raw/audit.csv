@@ -19,11 +19,20 @@ C_rep3_timeutils,claude-sonnet-5-5,Read Write Edit Edit Edit,18714,yes,,agent-a1
 C_rep3_timeutils,claude-sonnet-5-5,Read Write,20678,no,,agent-a64ee9a42c62d7600
 C_rep3_urlutils,claude-sonnet-5-5,Read Write,19855,no,,agent-ae3c08aaf66d8c420
 D_rep1_strutils_r1,claude-sonnet-5-5,Read Read Write,20542,no,,agent-abcdba35ab185f866
+D_rep1_strutils_r2,claude-sonnet-5-5,Read Read Write,3743,no,,agent-a9c24bd3d3cc3f5f2
 D_rep1_timeutils_r1,claude-sonnet-5-5,Read Read Write,8585,no,,agent-aa554abc87968c091
+D_rep1_timeutils_r2,claude-sonnet-5-5,Read Write,6825,no,,agent-a7c4ca8847eeac4a0
 D_rep1_urlutils_r1,claude-sonnet-5-5,Read Read Write,12428,no,,agent-a9bd4b1dad17ba489
+D_rep1_urlutils_r2,claude-sonnet-5-5,Read Write,3008,no,,agent-afb81b2b7a5374e58
 D_rep2_strutils_r1,claude-sonnet-5-5,Read Read Write,18098,no,,agent-a66fd6e797b45b0ce
+D_rep2_strutils_r2,claude-sonnet-5-5,Read Read Write,5792,no,,agent-a22d5c37e66d4f107
 D_rep2_timeutils_r1,claude-sonnet-5-5,Read Read Write,9100,no,,agent-afacdee8cd57dfec6
+D_rep2_timeutils_r2,claude-sonnet-5-5,Read Write,7313,no,,agent-ae0c09143f044f0a1
 D_rep2_urlutils_r1,claude-sonnet-5-5,Read Read Write,11647,no,,agent-a7702a53c8ee83794
+D_rep2_urlutils_r2,claude-sonnet-5-5,Read Write,3982,no,,agent-a1ba90488da9ee6e1
 D_rep3_strutils_r1,claude-sonnet-5-5,Read Read Write,22391,no,,agent-aa834a1466679def8
+D_rep3_strutils_r2,claude-sonnet-5-5,Read Read Write,4839,no,,agent-ac723ac3b9d19362f
 D_rep3_timeutils_r1,claude-sonnet-5-5,Read Read Write,8092,no,,agent-aeaea92741c58a43a
+D_rep3_timeutils_r2,claude-sonnet-5-5,Read Write,5859,no,,agent-a28dbbbe6f85a25ee
 D_rep3_urlutils_r1,claude-sonnet-5-5,Read Read Write,14652,no,,agent-aabbfa3905343df8d
+D_rep3_urlutils_r2,claude-sonnet-5-5,Read Write,4855,no,,agent-adbcd8de7ce6a9215

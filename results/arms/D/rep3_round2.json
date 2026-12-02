@@ -1,0 +1,379 @@
+{
+ "suite": "D/rep3_round2",
+ "tests": 504,
+ "invalid": 4,
+ "invalid_rate": 0.0079,
+ "invalid_tests": {
+  "test_strutils.py::test_singularize_vowel_before_ys_or_ies[cookies-cookie]": "failed",
+  "test_timeutils_r2.py::test_isoparse_offset_with_fractional_minutes_ignores_fraction": "failed",
+  "test_urlutils_r2.py::test_y_get_authority_full_quote_uses_exact_codec_names": "failed",
+  "test_urlutils_r2.py::test_y_unquote_none_encoding_falls_back_to_exact_utf8": "failed"
+ },
+ "coverage": {
+  "overall": {
+   "covered": 287,
+   "total": 290,
+   "percent": 99.0
+  },
+  "modules": {
+   "urlutils": {
+    "covered": 109,
+    "total": 110,
+    "percent": 99.1
+   },
+   "timeutils": {
+    "covered": 42,
+    "total": 42,
+    "percent": 100.0
+   },
+   "strutils": {
+    "covered": 136,
+    "total": 138,
+    "percent": 98.6
+   }
+  }
+ },
+ "mutation": {
+  "overall": {
+   "total": 1145,
+   "killed": 1116,
+   "score": 0.9747,
+   "by_status": {
+    "killed": 1114,
+    "survived": 29,
+    "timeout": 2
+   }
+  },
+  "modules": {
+   "strutils": {
+    "total": 480,
+    "killed": 465,
+    "score": 0.9688,
+    "by_status": {
+     "killed": 463,
+     "survived": 15,
+     "timeout": 2
+    }
+   },
+   "timeutils": {
+    "total": 276,
+    "killed": 267,
+    "score": 0.9674,
+    "by_status": {
+     "killed": 267,
+     "survived": 9
+    }
+   },
+   "urlutils": {
+    "total": 389,
+    "killed": 384,
+    "score": 0.9871,
+    "by_status": {
+     "killed": 384,
+     "survived": 5
+    }
+   }
+  },
+  "functions": {
+   "strutils.MultiReplace.__init__": {
+    "total": 46,
+    "killed": 46,
+    "score": 1.0,
+    "by_status": {
+     "killed": 46
+    }
+   },
+   "strutils.MultiReplace.sub": {
+    "total": 5,
+    "killed": 5,
+    "score": 1.0,
+    "by_status": {
+     "killed": 5
+    }
+   },
+   "strutils._match_case": {
+    "total": 8,
+    "killed": 8,
+    "score": 1.0,
+    "by_status": {
+     "killed": 8
+    }
+   },
+   "strutils.args2cmd": {
+    "total": 38,
+    "killed": 36,
+    "score": 0.9474,
+    "by_status": {
+     "killed": 36,
+     "survived": 2
+    }
+   },
+   "strutils.bytes2human": {
+    "total": 26,
+    "killed": 26,
+    "score": 1.0,
+    "by_status": {
+     "killed": 26
+    }
+   },
+   "strutils.complement_int_list": {
+    "total": 30,
+    "killed": 30,
+    "score": 1.0,
+    "by_status": {
+     "killed": 30
+    }
+   },
+   "strutils.ellipsize": {
+    "total": 56,
+    "killed": 50,
+    "score": 0.8929,
+    "by_status": {
+     "killed": 48,
+     "survived": 6,
+     "timeout": 2
+    }
+   },
+   "strutils.format_int_list": {
+    "total": 68,
+    "killed": 65,
+    "score": 0.9559,
+    "by_status": {
+     "killed": 65,
+     "survived": 3
+    }
+   },
+   "strutils.int_ranges_from_int_list": {
+    "total": 23,
+    "killed": 23,
+    "score": 1.0,
+    "by_status": {
+     "killed": 23
+    }
+   },
+   "strutils.iter_splitlines": {
+    "total": 13,
+    "killed": 13,
+    "score": 1.0,
+    "by_status": {
+     "killed": 13
+    }
+   },
+   "strutils.parse_int_list": {
+    "total": 28,
+    "killed": 28,
+    "score": 1.0,
+    "by_status": {
+     "killed": 28
+    }
+   },
+   "strutils.pluralize": {
+    "total": 55,
+    "killed": 53,
+    "score": 0.9636,
+    "by_status": {
+     "killed": 53,
+     "survived": 2
+    }
+   },
+   "strutils.singularize": {
+    "total": 56,
+    "killed": 54,
+    "score": 0.9643,
+    "by_status": {
+     "killed": 54,
+     "survived": 2
+    }
+   },
+   "strutils.slugify": {
+    "total": 14,
+    "killed": 14,
+    "score": 1.0,
+    "by_status": {
+     "killed": 14
+    }
+   },
+   "strutils.unwrap_text": {
+    "total": 14,
+    "killed": 14,
+    "score": 1.0,
+    "by_status": {
+     "killed": 14
+    }
+   },
+   "timeutils.daterange": {
+    "total": 108,
+    "killed": 103,
+    "score": 0.9537,
+    "by_status": {
+     "killed": 103,
+     "survived": 5
+    }
+   },
+   "timeutils.decimal_relative_time": {
+    "total": 35,
+    "killed": 35,
+    "score": 1.0,
+    "by_status": {
+     "killed": 35
+    }
+   },
+   "timeutils.dt_to_timestamp": {
+    "total": 7,
+    "killed": 7,
+    "score": 1.0,
+    "by_status": {
+     "killed": 7
+    }
+   },
+   "timeutils.isoparse": {
+    "total": 74,
+    "killed": 70,
+    "score": 0.9459,
+    "by_status": {
+     "killed": 70,
+     "survived": 4
+    }
+   },
+   "timeutils.parse_timedelta": {
+    "total": 27,
+    "killed": 27,
+    "score": 1.0,
+    "by_status": {
+     "killed": 27
+    }
+   },
+   "timeutils.relative_time": {
+    "total": 20,
+    "killed": 20,
+    "score": 1.0,
+    "by_status": {
+     "killed": 20
+    }
+   },
+   "timeutils.strpdate": {
+    "total": 5,
+    "killed": 5,
+    "score": 1.0,
+    "by_status": {
+     "killed": 5
+    }
+   },
+   "urlutils.URL.get_authority": {
+    "total": 37,
+    "killed": 35,
+    "score": 0.9459,
+    "by_status": {
+     "killed": 35,
+     "survived": 2
+    }
+   },
+   "urlutils.URL.to_text": {
+    "total": 53,
+    "killed": 53,
+    "score": 1.0,
+    "by_status": {
+     "killed": 53
+    }
+   },
+   "urlutils.find_all_links": {
+    "total": 45,
+    "killed": 44,
+    "score": 0.9778,
+    "by_status": {
+     "killed": 44,
+     "survived": 1
+    }
+   },
+   "urlutils.parse_host": {
+    "total": 29,
+    "killed": 29,
+    "score": 1.0,
+    "by_status": {
+     "killed": 29
+    }
+   },
+   "urlutils.parse_qsl": {
+    "total": 39,
+    "killed": 39,
+    "score": 1.0,
+    "by_status": {
+     "killed": 39
+    }
+   },
+   "urlutils.parse_url": {
+    "total": 73,
+    "killed": 73,
+    "score": 1.0,
+    "by_status": {
+     "killed": 73
+    }
+   },
+   "urlutils.register_scheme": {
+    "total": 32,
+    "killed": 32,
+    "score": 1.0,
+    "by_status": {
+     "killed": 32
+    }
+   },
+   "urlutils.resolve_path_parts": {
+    "total": 19,
+    "killed": 19,
+    "score": 1.0,
+    "by_status": {
+     "killed": 19
+    }
+   },
+   "urlutils.unquote": {
+    "total": 38,
+    "killed": 36,
+    "score": 0.9474,
+    "by_status": {
+     "killed": 36,
+     "survived": 2
+    }
+   },
+   "urlutils.unquote_to_bytes": {
+    "total": 24,
+    "killed": 24,
+    "score": 1.0,
+    "by_status": {
+     "killed": 24
+    }
+   }
+  },
+  "survivors": [
+   "boltons.strutils.x_args2cmd__mutmut_3",
+   "boltons.strutils.x_args2cmd__mutmut_4",
+   "boltons.strutils.x_ellipsize__mutmut_15",
+   "boltons.strutils.x_ellipsize__mutmut_22",
+   "boltons.strutils.x_ellipsize__mutmut_25",
+   "boltons.strutils.x_ellipsize__mutmut_46",
+   "boltons.strutils.x_ellipsize__mutmut_47",
+   "boltons.strutils.x_ellipsize__mutmut_49",
+   "boltons.strutils.x_format_int_list__mutmut_19",
+   "boltons.strutils.x_format_int_list__mutmut_41",
+   "boltons.strutils.x_format_int_list__mutmut_49",
+   "boltons.strutils.x_pluralize__mutmut_18",
+   "boltons.strutils.x_pluralize__mutmut_31",
+   "boltons.strutils.x_singularize__mutmut_16",
+   "boltons.strutils.x_singularize__mutmut_27",
+   "boltons.timeutils.x_daterange__mutmut_106",
+   "boltons.timeutils.x_daterange__mutmut_66",
+   "boltons.timeutils.x_daterange__mutmut_68",
+   "boltons.timeutils.x_daterange__mutmut_87",
+   "boltons.timeutils.x_daterange__mutmut_89",
+   "boltons.timeutils.x_isoparse__mutmut_13",
+   "boltons.timeutils.x_isoparse__mutmut_21",
+   "boltons.timeutils.x_isoparse__mutmut_34",
+   "boltons.timeutils.x_isoparse__mutmut_69",
+   "boltons.urlutils.x_find_all_links__mutmut_28",
+   "boltons.urlutils.x_unquote__mutmut_10",
+   "boltons.urlutils.x_unquote__mutmut_2",
+   "boltons.urlutils.xǁURLǁget_authority__mutmut_25",
+   "boltons.urlutils.xǁURLǁget_authority__mutmut_27"
+  ],
+  "run_dir": "/home/aaron/boltons-testing-work/runs/mut-c553a4i3"
+ }
+}
