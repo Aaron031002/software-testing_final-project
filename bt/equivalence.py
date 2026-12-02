@@ -6,6 +6,9 @@ Survivors = mutants alive in any arm D round 3 suite once tests coupled to the
 implementation are removed. Each mutant runs in its own process on the same
 deterministic inputs as the original. A difference proves the mutant is NOT
 equivalent and shows the input; no difference is evidence, not proof.
+
+Positive control: up to 12 killed mutants per function go through the same
+check. The share of them it notices shows how far "no difference" can be trusted.
 """
 
 from __future__ import annotations
@@ -111,6 +114,10 @@ def cases(target: str):
 
 
 def worker(target: str) -> None:
+    import boltons.urlutils
+
+    # python -m puts the working directory first, so make sure it is the mutated copy.
+    assert "/mutants/" in boltons.urlutils.__file__, boltons.urlutils.__file__
     for label, call in cases(target):
         try:
             out = repr(call())
@@ -123,8 +130,8 @@ def outputs(run_dir: str, target: str, mutant: str) -> list[str]:
     env = dict(os.environ, MUTANT_UNDER_TEST=mutant, PYTHONHASHSEED="0",
                PYTHONPATH=f"{run_dir}/mutants:{ROOT}", PYTHONDONTWRITEBYTECODE="1")
     return subprocess.run([sys.executable, "-m", "bt.equivalence", "--worker", target], env=env,
-                          cwd=run_dir, capture_output=True, text=True, check=True,
-                          timeout=900).stdout.splitlines()
+                          cwd=f"{run_dir}/mutants", capture_output=True, text=True, check=True,
+                          timeout=60).stdout.splitlines()
 
 
 def main() -> None:
@@ -153,8 +160,24 @@ def main() -> None:
         report[mutant] = {"alive_in_reps": alive[mutant], **verdict}
         print(mutant.removeprefix("boltons."), alive[mutant],
               "DIFFERENT " + str(diff)[:230] if verdict["difference"] else f"same on {verdict['inputs']}")
+    control = {}
+    for target, base in original.items():
+        module = target.split(".")[0]
+        meta = json.loads(Path(f"{run_dir}/mutants/boltons/{module}.py.meta").read_text(encoding="utf-8"))
+        killed = [m for m in sorted(meta["exit_code_by_key"])
+                  if ".".join(split_mutant(m)) == target and m not in alive]
+        sample = random.Random(1).sample(killed, min(12, len(killed)))
+        noticed = 0
+        for mutant in sample:
+            try:
+                noticed += outputs(run_dir, target, mutant) != base
+            except subprocess.SubprocessError:
+                noticed += 1
+        control[target] = {"killed_mutants_tried": len(sample), "noticed": noticed, "inputs": len(base)}
+        print(f"control {target}: noticed {noticed} of {len(sample)} killed mutants")
     (ROOT / "results/survivor_check.json").write_text(
-        json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        json.dumps({"control": control, "survivors": report}, indent=1, ensure_ascii=False) + "\n",
+        encoding="utf-8")
 
 
 if __name__ == "__main__":

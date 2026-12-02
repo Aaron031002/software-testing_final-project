@@ -1,0 +1,11 @@
+diff --git a/boltons/timeutils.py b/boltons/timeutils.py
+--- a/boltons/timeutils.py
++++ b/boltons/timeutils.py
+@@ -212,5 +212,6 @@ def parse_timedelta(text):
+                              % (unit, _PARSE_TD_KW_MAP.keys()))
+         try:
+-            value = float(value)
++            # _FLOAT_PATTERN allows spaces after the sign, float() does not
++            value = float(value.replace(' ', ''))
+         except ValueError:
+             raise ValueError('invalid time value for unit %r: %r'

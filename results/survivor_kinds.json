@@ -1,0 +1,18 @@
+{
+ "baseline": {
+  "raise": 59,
+  "other": 270
+ },
+ "B": {
+  "raise": 52,
+  "other": 73.7
+ },
+ "C": {
+  "raise": 56,
+  "other": 91
+ },
+ "D1": {
+  "raise": 9,
+  "other": 32.3
+ }
+}
