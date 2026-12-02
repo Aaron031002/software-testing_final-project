@@ -1,0 +1,480 @@
+{
+ "suite": "B/rep3",
+ "tests": 528,
+ "invalid": 4,
+ "invalid_rate": 0.0076,
+ "invalid_tests": {
+  "test_strutils.py::test_ellipsize_cuts_at_space_not_mid_word": "failed",
+  "test_strutils.py::test_pluralize_basic[quiz-quizes]": "failed",
+  "test_timeutils.py::test_decimal_relative_time_unit_selection[delta8-expected8]": "failed",
+  "test_timeutils.py::test_parse_timedelta_units[1h30m-expected13]": "failed"
+ },
+ "coverage": {
+  "overall": {
+   "covered": 280,
+   "total": 290,
+   "percent": 96.6
+  },
+  "modules": {
+   "urlutils": {
+    "covered": 107,
+    "total": 110,
+    "percent": 97.3
+   },
+   "timeutils": {
+    "covered": 38,
+    "total": 42,
+    "percent": 90.5
+   },
+   "strutils": {
+    "covered": 135,
+    "total": 138,
+    "percent": 97.8
+   }
+  }
+ },
+ "mutation": {
+  "overall": {
+   "total": 1145,
+   "killed": 1025,
+   "score": 0.8952,
+   "by_status": {
+    "killed": 1024,
+    "survived": 120,
+    "timeout": 1
+   }
+  },
+  "modules": {
+   "strutils": {
+    "total": 480,
+    "killed": 441,
+    "score": 0.9187,
+    "by_status": {
+     "killed": 440,
+     "survived": 39,
+     "timeout": 1
+    }
+   },
+   "timeutils": {
+    "total": 276,
+    "killed": 228,
+    "score": 0.8261,
+    "by_status": {
+     "killed": 228,
+     "survived": 48
+    }
+   },
+   "urlutils": {
+    "total": 389,
+    "killed": 356,
+    "score": 0.9152,
+    "by_status": {
+     "killed": 356,
+     "survived": 33
+    }
+   }
+  },
+  "functions": {
+   "strutils.MultiReplace.__init__": {
+    "total": 46,
+    "killed": 44,
+    "score": 0.9565,
+    "by_status": {
+     "killed": 44,
+     "survived": 2
+    }
+   },
+   "strutils.MultiReplace.sub": {
+    "total": 5,
+    "killed": 5,
+    "score": 1.0,
+    "by_status": {
+     "killed": 5
+    }
+   },
+   "strutils._match_case": {
+    "total": 8,
+    "killed": 8,
+    "score": 1.0,
+    "by_status": {
+     "killed": 8
+    }
+   },
+   "strutils.args2cmd": {
+    "total": 38,
+    "killed": 36,
+    "score": 0.9474,
+    "by_status": {
+     "killed": 36,
+     "survived": 2
+    }
+   },
+   "strutils.bytes2human": {
+    "total": 26,
+    "killed": 23,
+    "score": 0.8846,
+    "by_status": {
+     "killed": 23,
+     "survived": 3
+    }
+   },
+   "strutils.complement_int_list": {
+    "total": 30,
+    "killed": 30,
+    "score": 1.0,
+    "by_status": {
+     "killed": 30
+    }
+   },
+   "strutils.ellipsize": {
+    "total": 56,
+    "killed": 41,
+    "score": 0.7321,
+    "by_status": {
+     "killed": 40,
+     "survived": 15,
+     "timeout": 1
+    }
+   },
+   "strutils.format_int_list": {
+    "total": 68,
+    "killed": 65,
+    "score": 0.9559,
+    "by_status": {
+     "killed": 65,
+     "survived": 3
+    }
+   },
+   "strutils.int_ranges_from_int_list": {
+    "total": 23,
+    "killed": 23,
+    "score": 1.0,
+    "by_status": {
+     "killed": 23
+    }
+   },
+   "strutils.iter_splitlines": {
+    "total": 13,
+    "killed": 13,
+    "score": 1.0,
+    "by_status": {
+     "killed": 13
+    }
+   },
+   "strutils.parse_int_list": {
+    "total": 28,
+    "killed": 28,
+    "score": 1.0,
+    "by_status": {
+     "killed": 28
+    }
+   },
+   "strutils.pluralize": {
+    "total": 55,
+    "killed": 50,
+    "score": 0.9091,
+    "by_status": {
+     "killed": 50,
+     "survived": 5
+    }
+   },
+   "strutils.singularize": {
+    "total": 56,
+    "killed": 47,
+    "score": 0.8393,
+    "by_status": {
+     "killed": 47,
+     "survived": 9
+    }
+   },
+   "strutils.slugify": {
+    "total": 14,
+    "killed": 14,
+    "score": 1.0,
+    "by_status": {
+     "killed": 14
+    }
+   },
+   "strutils.unwrap_text": {
+    "total": 14,
+    "killed": 14,
+    "score": 1.0,
+    "by_status": {
+     "killed": 14
+    }
+   },
+   "timeutils.daterange": {
+    "total": 108,
+    "killed": 84,
+    "score": 0.7778,
+    "by_status": {
+     "killed": 84,
+     "survived": 24
+    }
+   },
+   "timeutils.decimal_relative_time": {
+    "total": 35,
+    "killed": 29,
+    "score": 0.8286,
+    "by_status": {
+     "killed": 29,
+     "survived": 6
+    }
+   },
+   "timeutils.dt_to_timestamp": {
+    "total": 7,
+    "killed": 7,
+    "score": 1.0,
+    "by_status": {
+     "killed": 7
+    }
+   },
+   "timeutils.isoparse": {
+    "total": 74,
+    "killed": 67,
+    "score": 0.9054,
+    "by_status": {
+     "killed": 67,
+     "survived": 7
+    }
+   },
+   "timeutils.parse_timedelta": {
+    "total": 27,
+    "killed": 17,
+    "score": 0.6296,
+    "by_status": {
+     "killed": 17,
+     "survived": 10
+    }
+   },
+   "timeutils.relative_time": {
+    "total": 20,
+    "killed": 19,
+    "score": 0.95,
+    "by_status": {
+     "killed": 19,
+     "survived": 1
+    }
+   },
+   "timeutils.strpdate": {
+    "total": 5,
+    "killed": 5,
+    "score": 1.0,
+    "by_status": {
+     "killed": 5
+    }
+   },
+   "urlutils.URL.get_authority": {
+    "total": 37,
+    "killed": 34,
+    "score": 0.9189,
+    "by_status": {
+     "killed": 34,
+     "survived": 3
+    }
+   },
+   "urlutils.URL.to_text": {
+    "total": 53,
+    "killed": 44,
+    "score": 0.8302,
+    "by_status": {
+     "killed": 44,
+     "survived": 9
+    }
+   },
+   "urlutils.find_all_links": {
+    "total": 45,
+    "killed": 43,
+    "score": 0.9556,
+    "by_status": {
+     "killed": 43,
+     "survived": 2
+    }
+   },
+   "urlutils.parse_host": {
+    "total": 29,
+    "killed": 29,
+    "score": 1.0,
+    "by_status": {
+     "killed": 29
+    }
+   },
+   "urlutils.parse_qsl": {
+    "total": 39,
+    "killed": 36,
+    "score": 0.9231,
+    "by_status": {
+     "killed": 36,
+     "survived": 3
+    }
+   },
+   "urlutils.parse_url": {
+    "total": 73,
+    "killed": 66,
+    "score": 0.9041,
+    "by_status": {
+     "killed": 66,
+     "survived": 7
+    }
+   },
+   "urlutils.register_scheme": {
+    "total": 32,
+    "killed": 26,
+    "score": 0.8125,
+    "by_status": {
+     "killed": 26,
+     "survived": 6
+    }
+   },
+   "urlutils.resolve_path_parts": {
+    "total": 19,
+    "killed": 19,
+    "score": 1.0,
+    "by_status": {
+     "killed": 19
+    }
+   },
+   "urlutils.unquote": {
+    "total": 38,
+    "killed": 36,
+    "score": 0.9474,
+    "by_status": {
+     "killed": 36,
+     "survived": 2
+    }
+   },
+   "urlutils.unquote_to_bytes": {
+    "total": 24,
+    "killed": 23,
+    "score": 0.9583,
+    "by_status": {
+     "killed": 23,
+     "survived": 1
+    }
+   }
+  },
+  "survivors": [
+   "boltons.strutils.x_args2cmd__mutmut_3",
+   "boltons.strutils.x_args2cmd__mutmut_4",
+   "boltons.strutils.x_bytes2human__mutmut_11",
+   "boltons.strutils.x_bytes2human__mutmut_5",
+   "boltons.strutils.x_bytes2human__mutmut_9",
+   "boltons.strutils.x_ellipsize__mutmut_15",
+   "boltons.strutils.x_ellipsize__mutmut_22",
+   "boltons.strutils.x_ellipsize__mutmut_25",
+   "boltons.strutils.x_ellipsize__mutmut_26",
+   "boltons.strutils.x_ellipsize__mutmut_29",
+   "boltons.strutils.x_ellipsize__mutmut_36",
+   "boltons.strutils.x_ellipsize__mutmut_4",
+   "boltons.strutils.x_ellipsize__mutmut_46",
+   "boltons.strutils.x_ellipsize__mutmut_47",
+   "boltons.strutils.x_ellipsize__mutmut_48",
+   "boltons.strutils.x_ellipsize__mutmut_49",
+   "boltons.strutils.x_ellipsize__mutmut_6",
+   "boltons.strutils.x_ellipsize__mutmut_7",
+   "boltons.strutils.x_ellipsize__mutmut_8",
+   "boltons.strutils.x_ellipsize__mutmut_9",
+   "boltons.strutils.x_format_int_list__mutmut_19",
+   "boltons.strutils.x_format_int_list__mutmut_41",
+   "boltons.strutils.x_format_int_list__mutmut_49",
+   "boltons.strutils.x_pluralize__mutmut_13",
+   "boltons.strutils.x_pluralize__mutmut_18",
+   "boltons.strutils.x_pluralize__mutmut_31",
+   "boltons.strutils.x_pluralize__mutmut_47",
+   "boltons.strutils.x_pluralize__mutmut_51",
+   "boltons.strutils.x_singularize__mutmut_14",
+   "boltons.strutils.x_singularize__mutmut_16",
+   "boltons.strutils.x_singularize__mutmut_23",
+   "boltons.strutils.x_singularize__mutmut_27",
+   "boltons.strutils.x_singularize__mutmut_28",
+   "boltons.strutils.x_singularize__mutmut_3",
+   "boltons.strutils.x_singularize__mutmut_34",
+   "boltons.strutils.x_singularize__mutmut_39",
+   "boltons.strutils.x_singularize__mutmut_40",
+   "boltons.strutils.xǁMultiReplaceǁ__init____mutmut_26",
+   "boltons.strutils.xǁMultiReplaceǁ__init____mutmut_7",
+   "boltons.timeutils.x_daterange__mutmut_10",
+   "boltons.timeutils.x_daterange__mutmut_100",
+   "boltons.timeutils.x_daterange__mutmut_101",
+   "boltons.timeutils.x_daterange__mutmut_106",
+   "boltons.timeutils.x_daterange__mutmut_11",
+   "boltons.timeutils.x_daterange__mutmut_12",
+   "boltons.timeutils.x_daterange__mutmut_23",
+   "boltons.timeutils.x_daterange__mutmut_25",
+   "boltons.timeutils.x_daterange__mutmut_26",
+   "boltons.timeutils.x_daterange__mutmut_27",
+   "boltons.timeutils.x_daterange__mutmut_28",
+   "boltons.timeutils.x_daterange__mutmut_4",
+   "boltons.timeutils.x_daterange__mutmut_5",
+   "boltons.timeutils.x_daterange__mutmut_6",
+   "boltons.timeutils.x_daterange__mutmut_66",
+   "boltons.timeutils.x_daterange__mutmut_68",
+   "boltons.timeutils.x_daterange__mutmut_79",
+   "boltons.timeutils.x_daterange__mutmut_81",
+   "boltons.timeutils.x_daterange__mutmut_82",
+   "boltons.timeutils.x_daterange__mutmut_87",
+   "boltons.timeutils.x_daterange__mutmut_89",
+   "boltons.timeutils.x_daterange__mutmut_9",
+   "boltons.timeutils.x_daterange__mutmut_98",
+   "boltons.timeutils.x_daterange__mutmut_99",
+   "boltons.timeutils.x_decimal_relative_time__mutmut_1",
+   "boltons.timeutils.x_decimal_relative_time__mutmut_4",
+   "boltons.timeutils.x_decimal_relative_time__mutmut_5",
+   "boltons.timeutils.x_decimal_relative_time__mutmut_6",
+   "boltons.timeutils.x_decimal_relative_time__mutmut_7",
+   "boltons.timeutils.x_decimal_relative_time__mutmut_8",
+   "boltons.timeutils.x_isoparse__mutmut_13",
+   "boltons.timeutils.x_isoparse__mutmut_21",
+   "boltons.timeutils.x_isoparse__mutmut_29",
+   "boltons.timeutils.x_isoparse__mutmut_33",
+   "boltons.timeutils.x_isoparse__mutmut_34",
+   "boltons.timeutils.x_isoparse__mutmut_53",
+   "boltons.timeutils.x_isoparse__mutmut_69",
+   "boltons.timeutils.x_parse_timedelta__mutmut_11",
+   "boltons.timeutils.x_parse_timedelta__mutmut_13",
+   "boltons.timeutils.x_parse_timedelta__mutmut_14",
+   "boltons.timeutils.x_parse_timedelta__mutmut_17",
+   "boltons.timeutils.x_parse_timedelta__mutmut_18",
+   "boltons.timeutils.x_parse_timedelta__mutmut_19",
+   "boltons.timeutils.x_parse_timedelta__mutmut_20",
+   "boltons.timeutils.x_parse_timedelta__mutmut_24",
+   "boltons.timeutils.x_parse_timedelta__mutmut_26",
+   "boltons.timeutils.x_parse_timedelta__mutmut_27",
+   "boltons.timeutils.x_relative_time__mutmut_10",
+   "boltons.urlutils.x_find_all_links__mutmut_28",
+   "boltons.urlutils.x_find_all_links__mutmut_43",
+   "boltons.urlutils.x_parse_qsl__mutmut_26",
+   "boltons.urlutils.x_parse_qsl__mutmut_27",
+   "boltons.urlutils.x_parse_qsl__mutmut_9",
+   "boltons.urlutils.x_parse_url__mutmut_27",
+   "boltons.urlutils.x_parse_url__mutmut_36",
+   "boltons.urlutils.x_parse_url__mutmut_54",
+   "boltons.urlutils.x_parse_url__mutmut_6",
+   "boltons.urlutils.x_parse_url__mutmut_7",
+   "boltons.urlutils.x_parse_url__mutmut_8",
+   "boltons.urlutils.x_parse_url__mutmut_9",
+   "boltons.urlutils.x_register_scheme__mutmut_20",
+   "boltons.urlutils.x_register_scheme__mutmut_22",
+   "boltons.urlutils.x_register_scheme__mutmut_30",
+   "boltons.urlutils.x_register_scheme__mutmut_31",
+   "boltons.urlutils.x_register_scheme__mutmut_8",
+   "boltons.urlutils.x_register_scheme__mutmut_9",
+   "boltons.urlutils.x_unquote__mutmut_10",
+   "boltons.urlutils.x_unquote__mutmut_2",
+   "boltons.urlutils.x_unquote_to_bytes__mutmut_6",
+   "boltons.urlutils.xǁURLǁget_authority__mutmut_1",
+   "boltons.urlutils.xǁURLǁget_authority__mutmut_25",
+   "boltons.urlutils.xǁURLǁget_authority__mutmut_27",
+   "boltons.urlutils.xǁURLǁto_text__mutmut_17",
+   "boltons.urlutils.xǁURLǁto_text__mutmut_20",
+   "boltons.urlutils.xǁURLǁto_text__mutmut_22",
+   "boltons.urlutils.xǁURLǁto_text__mutmut_33",
+   "boltons.urlutils.xǁURLǁto_text__mutmut_35",
+   "boltons.urlutils.xǁURLǁto_text__mutmut_43",
+   "boltons.urlutils.xǁURLǁto_text__mutmut_44",
+   "boltons.urlutils.xǁURLǁto_text__mutmut_7",
+   "boltons.urlutils.xǁURLǁto_text__mutmut_9"
+  ],
+  "run_dir": "/home/aaron/boltons-testing-work/runs/mut-oe9frsj6"
+ }
+}

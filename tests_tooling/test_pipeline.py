@@ -11,6 +11,10 @@ def test_extract_code_without_fence_keeps_everything():
     assert extract_code("def test_a(): pass") == "def test_a(): pass\n"
 
 
+def test_extract_code_with_unclosed_fence():
+    assert extract_code("```python\ndef test_a():\n    pass\n") == "def test_a():\n    pass\n"
+
+
 def test_arm_b_never_sees_the_strategy_and_arm_c_does():
     b, c = build_prompt("B", "timeutils"), build_prompt("C", "timeutils")
     assert "def daterange(" in b and "def daterange(" in c

@@ -101,8 +101,11 @@ def build_prompt(arm: str, module: str) -> str:
 
 
 def extract_code(answer: str) -> str:
-    """The longest fenced code block, or the whole answer when there is no fence."""
-    blocks = re.findall(r"^```(?:python|py)?[ \t]*\n(.*?)^```", answer, re.S | re.M)
+    """The longest fenced code block, or the whole answer when there is no fence.
+
+    A block whose closing fence the model forgot runs to the end of the answer.
+    """
+    blocks = re.findall(r"^```(?:python|py)?[ \t]*\n(.*?)(?:^```|\Z)", answer, re.S | re.M)
     code = max(blocks, key=len) if blocks else answer
     return code.strip() + "\n"
 
