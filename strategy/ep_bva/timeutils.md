@@ -1,6 +1,6 @@
 # timeutils 等價類與邊界值
 
-狀態：**AI 草稿，待專題作者審查**。預期行為取自 docstring；標「未載明」的項目不可寫成斷言。
+狀態：AI 起草，專題作者於 2026-12-03 審查，沒有修改。預期行為取自 docstring；標「未載明」的項目不可寫成斷言。
 
 ## DR daterange(start, stop, step=1, inclusive=False)
 
