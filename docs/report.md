@@ -12,7 +12,7 @@
 | --- | --- |
 | A 組：專題作者手寫，不用 AI | 改用 boltons 上游原有測試（2026-12-03 由專題作者確認可行）。它不是依 EP/BVA 設計的，也可能含 AI 輔助的貢獻 |
 | 固定溫度 | 做不到。透過 Claude Code subagent 呼叫，沒有溫度參數 |
-| 人工修正時間（RQ2） | 尚未量測，需要專題作者實際修正並記錄在 `results/review_log.csv` |
+| 人工修正時間（RQ2） | 尚未量測，需要專題作者實際修正並記錄在 `rq2/log.csv`（做法見 [`rq2/README.md`](../rq2/README.md)） |
 | 至少 3 個上游 PR | 0 個。F8 的修正已備妥，PR 要由專題作者撰寫與送出 |
 
 完整清單見 [`decisions.md`](decisions.md)。測試策略見 [`test_strategy.md`](test_strategy.md)。
