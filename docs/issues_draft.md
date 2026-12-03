@@ -10,13 +10,7 @@ milestone：W13。依 [`rq2/README.md`](../rq2/README.md) 做。
 - [ ] `scripts/rq2.sh all` 只剩 `boltons` 和 `useless` 還失敗
 - [ ] 報告的 RQ2 更新成人工判斷的結果與時間
 
-## 2. 確認期末報告能不能改成 Category 4
-
-milestone：W12。
-
-- [ ] 問老師或助教，並保留回覆
-
-## 3. 審查程式、性質測試和測試策略文件
+## 2. 審查程式、性質測試和測試策略文件
 
 milestone：W13。
 
@@ -24,14 +18,14 @@ milestone：W13。
 - [ ] `tests_property/test_properties.py`：每個性質是否真的該成立
 - [ ] `docs/test_strategy.md`
 
-## 4. 設定 main 的 branch protection
+## 3. 設定 main 的 branch protection
 
 milestone：W12。
 
 - [ ] 必須透過 PR 才能合併
 - [ ] CI 的 `test` 通過才能合併
 
-## 5. 改寫期末報告
+## 4. 改寫期末報告
 
 milestone：W15。以 Claude 文件裡的期末報告草稿為底。
 
@@ -39,7 +33,7 @@ milestone：W15。以 Claude 文件裡的期末報告草稿為底。
 - [ ] 補上姓名與組別（只放在繳交版，不放進 repo）
 - [ ] 保留 AI 使用揭露與效度威脅
 
-## 6. 期末簡報與 Demo
+## 5. 期末簡報與 Demo
 
 milestone：W16。
 
