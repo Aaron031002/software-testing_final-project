@@ -38,3 +38,7 @@ bash scripts/py.sh -m bt.report
 | `tests_property/`、`tests_tooling/` | Hypothesis 性質測試；本專題工具自己的測試 |
 | `results/` | 量測結果 |
 | `findings/` | boltons 疑似缺陷、重現程式、修正 |
+
+## 第三方授權
+
+`prompts/` 收錄了 boltons 的函式原始碼，`findings/` 有針對它的修正。boltons 的版權屬於 Mahmoud Hashemi，採 BSD 授權，全文在 [`third_party/boltons-LICENSE.txt`](third_party/boltons-LICENSE.txt)。
