@@ -23,8 +23,8 @@ jobs:
         run: bash scripts/py.sh -m pytest -q tests_tooling
       - name: Property tests
         run: bash scripts/property_tests.sh
-      - name: Coverage and mutation score of boltons' own tests on the targets
-        run: bash scripts/py.sh -m bt.measure baseline
+      - name: Coverage and mutation score of boltons' tests and doctests on the targets
+        run: bash scripts/py.sh -m bt.measure baseline_doctest
       - uses: actions/upload-artifact@v4
         with:
           name: results

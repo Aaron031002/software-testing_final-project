@@ -53,7 +53,7 @@ def changed_line(diff: str) -> int | None:
 
 
 def main() -> None:
-    suites = {"baseline": ["baseline"], "B": [f"B/rep{r}" for r in (1, 2, 3)],
+    suites = {"A": ["baseline_doctest"], "B": [f"B/rep{r}" for r in (1, 2, 3)],
               "C": [f"C/rep{r}" for r in (1, 2, 3)], "D1": [f"D/rep{r}_round1" for r in (1, 2, 3)]}
     data = {s: json.loads((ROOT / f"results/arms/{s}.json").read_text(encoding="utf-8"))["mutation"]
             for group in suites.values() for s in group}

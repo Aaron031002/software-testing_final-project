@@ -22,7 +22,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from bt import mutation
+from bt import doctests, mutation
 from bt.coupled import coupled_tests
 from bt.generate import suite_files
 from bt.targets import CORE_MODULES, load_targets
@@ -141,9 +141,12 @@ def main() -> None:
     args = sys.argv[1:]
     decoupled = "--decoupled" in args
     for suite in [a for a in args if a != "--decoupled"]:
-        if suite == "baseline":
+        if suite.startswith("baseline"):
             files = sorted((mutation.WORK / "boltons/tests").glob("test_*.py"))
             files = [f for f in files if f.stem.removeprefix("test_") in CORE_MODULES]
+            if suite == "baseline_doctest":  # boltons' official command includes doctests
+                temp = Path(tempfile.mkdtemp(prefix="doctests-"))
+                files.append(doctests.write(temp / "test_upstream_doctests.py", CORE_MODULES))
         else:
             files = suite_files(suite)
         if not files:
