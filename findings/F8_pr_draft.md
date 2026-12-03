@@ -1,4 +1,6 @@
-# F8 上游 PR 草稿
+# F8 上游 PR 草稿（未送出）
+
+2026-12-03 專題作者決定不對 boltons 開 fork 或 PR。草稿只留作紀錄。
 
 標題：`Accept spaces after the sign in parse_timedelta`
 

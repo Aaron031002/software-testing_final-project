@@ -11,7 +11,8 @@ from bt.classified import equivalent
 from bt.targets import CORE_MODULES
 
 ROOT = Path(__file__).resolve().parent.parent
-GROUPS = [("上游原有測試", ["baseline"], None)] + [
+GROUPS = [("A 上游官方測試（含 doctest）", ["baseline_doctest"], None),
+          ("（參考）上游，不含 doctest", ["baseline"], None)] + [
     (label, [f"{arm}/rep{r}{suffix}" for r in (1, 2, 3)], key)
     for label, arm, suffix, key in [
         ("B 只給原始碼", "B", "", "B"), ("C ＋EP/BVA 表", "C", "", "C"),
