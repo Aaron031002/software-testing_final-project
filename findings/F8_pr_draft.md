@@ -20,7 +20,7 @@
 
 - Harness/tooling (Claude Code, Cursor, Codex, etc.): Claude Code
 - Model(s): Claude Opus 5.5
-- Original prompt(s), as close to verbatim as you can manage: "可以直接幫我把project做完了" ("you can go ahead and finish the project for me"), given after a plan for a course project on boundary testing boltons with LLM-written tests. There was no separate prompt for this bug: a differential check of surviving mutants, written by the model, reached the error branch with the input `+ 6h`. The fix and the test were also written by the model.
+- Original prompt(s), as close to verbatim as you can manage: "可以直接幫我把project做完了" ("you can go ahead and finish the project for me"), given after we had agreed on a plan for boundary testing boltons with LLM-written tests. There was no separate prompt for this bug: a differential check of surviving mutants, written by the model, reached the error branch with the input `+ 6h`. The fix and the test were also written by the model.
 
 ---
 
