@@ -9,7 +9,7 @@ Software Testing 期末專題，1 人，與 AI 協作。對象是 [mahmoud/bolto
 
 ## 誰做了什麼
 
-這個 repo 的程式、EP/BVA 表、分析和文件，到目前為止都由 Claude Code 產生，B、C、D 組的測試由 `claude-sonnet-5-5` 產生。**專題作者的審查尚未進行。** 人工手寫的 A 組還沒有任何測試，`arms/A/human/` 只有空白骨架。
+這個 repo 的程式、EP/BVA 表、分析和文件，到目前為止都由 Claude Code 產生，B、C、D 組的測試由 `claude-sonnet-5-5` 產生。**專題作者的審查尚未進行。** A 組（人工對照）是 boltons 上游原有的測試，量測代號是 `baseline`。`arms/A/human/` 的空白骨架保留但不使用。
 
 ## 重現
 
