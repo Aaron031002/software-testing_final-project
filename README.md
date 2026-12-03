@@ -37,6 +37,7 @@ bash scripts/py.sh -m bt.report
 | `arms/` | 各組測試 |
 | `tests_property/`、`tests_tooling/` | Hypothesis 性質測試；本專題工具自己的測試 |
 | `results/` | 量測結果 |
+| `rq2/` | 32 個無效測試，各一個可單獨執行的檔案，以及人工判斷與計時紀錄 |
 | `findings/` | boltons 疑似缺陷、重現程式、修正 |
 
 ## 第三方授權
