@@ -23,6 +23,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from bt.mutation import located
 from bt.targets import CORE_MODULES, load_targets
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -134,7 +135,7 @@ def feedback_prompt(rep: int, round_no: int, module: str) -> str | None:
     diffs = []
     for name in survivors[:MAX_SURVIVORS]:
         shown = subprocess.run([str(Path(sys.executable).parent / "mutmut"), "show", name],
-                               cwd=mutation["run_dir"], text=True, capture_output=True).stdout
+                               cwd=located(mutation["run_dir"]), text=True, capture_output=True).stdout
         diffs.append("\n".join(line for line in shown.splitlines()
                                if not line.startswith(("---", "+++"))))
     tests = "\n\n".join(p.read_text(encoding="utf-8")

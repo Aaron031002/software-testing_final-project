@@ -1,4 +1,4 @@
-from bt.mutation import mutant_patterns, split_mutant, summarise
+from bt.mutation import WORK, located, mutant_patterns, split_mutant, stored, summarise
 
 
 def test_split_mutant_function_and_method():
@@ -26,3 +26,9 @@ def test_untested_mutants_count_as_alive():
     assert s["overall"]["killed"] == 2
     assert s["overall"]["score"] == 0.5
     assert s["functions"]["timeutils.b"]["score"] == 0
+
+
+def test_stored_run_directory_is_relative_and_can_be_located():
+    name = stored(WORK / "runs" / "mut-x")
+    assert name == "runs/mut-x"
+    assert located(name) == str(WORK / "runs" / "mut-x")

@@ -17,6 +17,7 @@ run() {  # name, pytest args...
   "$VENV/bin/python" -m pytest -q -p no:cacheprovider "$@" \
     --cov=boltons --cov-branch --cov-report=json:"$OUT/$name.json" --cov-report= \
     > "$OUT/$name.log" 2>&1 || echo "pytest exit $? ($name)"
+  sed -i "s#$HOME#~#g" "$OUT/$name.log"
   tail -n 4 "$OUT/$name.log"
 }
 

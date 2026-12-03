@@ -21,7 +21,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from bt.mutation import split_mutant
+from bt.mutation import located, split_mutant
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -139,7 +139,7 @@ def main() -> None:
     for rep in (1, 2, 3):
         data = json.loads((ROOT / f"results/decoupled/D/rep{rep}_round3.json").read_text(encoding="utf-8"))
         alive.update(data["mutation"]["survivors"])
-        run_dir = data["mutation"]["run_dir"]
+        run_dir = located(data["mutation"]["run_dir"])
     original, report = {}, {}
     for mutant in sorted(alive):
         target = ".".join(split_mutant(mutant))

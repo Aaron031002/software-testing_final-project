@@ -104,6 +104,16 @@ def prepare(tests: list[Path], modules: list[str]) -> Path:
     return run_dir
 
 
+def stored(run_dir: Path) -> str:
+    """How result files name a run: relative, so no home directory gets published."""
+    return Path(run_dir).relative_to(WORK).as_posix()
+
+
+def located(name: str) -> str:
+    """The absolute path of a stored run directory on this machine."""
+    return str(WORK / name)
+
+
 def read_statuses(run_dir: Path) -> dict[str, str]:
     from mutmut.stats import status_by_exit_code  # needs a configured cwd
 
@@ -152,7 +162,7 @@ def main(argv=None) -> None:
     run_dir, statuses = run([p.resolve() for p in args.tests], args.modules, patterns)
     result = summarise(statuses)
     result["survivors"] = sorted(k for k, v in statuses.items() if v not in KILLED)
-    result["run_dir"] = str(run_dir)
+    result["run_dir"] = stored(run_dir)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(result["overall"]))

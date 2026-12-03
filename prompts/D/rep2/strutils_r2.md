@@ -654,7 +654,7 @@ def bytes2human(nbytes, ndigits=0):
 
 # strutils 等價類與邊界值
 
-狀態：**AI 草稿，待王晏國審查**。預期行為取自 docstring；標「未載明」的項目不可寫成斷言。
+狀態：**AI 草稿，待專題作者審查**。預期行為取自 docstring；標「未載明」的項目不可寫成斷言。
 
 ## SG singularize(word)
 

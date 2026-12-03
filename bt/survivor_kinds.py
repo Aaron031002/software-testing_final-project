@@ -18,7 +18,7 @@ from pathlib import Path
 from statistics import mean
 
 from bt.generate import SOURCE
-from bt.mutation import split_mutant
+from bt.mutation import located, split_mutant
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -57,7 +57,7 @@ def main() -> None:
               "C": [f"C/rep{r}" for r in (1, 2, 3)], "D1": [f"D/rep{r}_round1" for r in (1, 2, 3)]}
     data = {s: json.loads((ROOT / f"results/arms/{s}.json").read_text(encoding="utf-8"))["mutation"]
             for group in suites.values() for s in group}
-    where = {m: d["run_dir"] for d in data.values() for m in d["survivors"]}
+    where = {m: located(d["run_dir"]) for d in data.values() for m in d["survivors"]}
     raises = raise_lines()
 
     def kind(mutant: str) -> str:

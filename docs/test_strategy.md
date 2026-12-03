@@ -1,6 +1,6 @@
 # Test Strategy Document
 
-狀態：AI 草稿，待王晏國審查。期末報告的 Test Strategy 一節會沿用這份文件。
+狀態：AI 草稿，待專題作者審查。期末報告的 Test Strategy 一節會沿用這份文件。
 
 ## 1. 範圍
 

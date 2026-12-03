@@ -1,6 +1,6 @@
 # LLM 輔助的 boltons 邊界值測試
 
-Software Testing 期末專題，Group 30，王晏國（1 人，與 AI 協作）。對象是 [mahmoud/boltons](https://github.com/mahmoud/boltons)，固定在 [`UPSTREAM_COMMIT`](UPSTREAM_COMMIT) 的 commit。
+Software Testing 期末專題，1 人，與 AI 協作。對象是 [mahmoud/boltons](https://github.com/mahmoud/boltons)，固定在 [`UPSTREAM_COMMIT`](UPSTREAM_COMMIT) 的 commit。
 
 - 結果總表：[`results/summary.md`](results/summary.md)
 - 期末報告草稿：[`docs/report.md`](docs/report.md)
@@ -9,7 +9,7 @@ Software Testing 期末專題，Group 30，王晏國（1 人，與 AI 協作）�
 
 ## 誰做了什麼
 
-這個 repo 的程式、EP/BVA 表、分析和文件，到目前為止都由 Claude Code 產生，B、C、D 組的測試由 `claude-sonnet-5-5` 產生。**王晏國的審查尚未進行。** 人工手寫的 A 組還沒有任何測試，`arms/A/human/` 只有空白骨架。
+這個 repo 的程式、EP/BVA 表、分析和文件，到目前為止都由 Claude Code 產生，B、C、D 組的測試由 `claude-sonnet-5-5` 產生。**專題作者的審查尚未進行。** 人工手寫的 A 組還沒有任何測試，`arms/A/human/` 只有空白骨架。
 
 ## 重現
 

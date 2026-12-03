@@ -131,7 +131,7 @@ def measure(suite: str, files: list[Path], mutate: bool = True, decoupled: bool 
             result["mutation"] = mutation.summarise(statuses)
             result["mutation"]["survivors"] = sorted(
                 k for k, v in statuses.items() if v not in mutation.KILLED)
-            result["mutation"]["run_dir"] = str(run_dir)
+            result["mutation"]["run_dir"] = mutation.stored(run_dir)
         return result
     finally:
         shutil.rmtree(cwd, ignore_errors=True)
