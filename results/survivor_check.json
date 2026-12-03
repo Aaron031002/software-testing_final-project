@@ -1,0 +1,293 @@
+{
+ "control": {
+  "strutils.args2cmd": {
+   "killed_mutants_tried": 12,
+   "noticed": 12,
+   "inputs": 30000
+  },
+  "strutils.ellipsize": {
+   "killed_mutants_tried": 12,
+   "noticed": 12,
+   "inputs": 120000
+  },
+  "strutils.format_int_list": {
+   "killed_mutants_tried": 12,
+   "noticed": 12,
+   "inputs": 40000
+  },
+  "strutils.pluralize": {
+   "killed_mutants_tried": 12,
+   "noticed": 12,
+   "inputs": 132630
+  },
+  "strutils.singularize": {
+   "killed_mutants_tried": 12,
+   "noticed": 12,
+   "inputs": 132630
+  },
+  "timeutils.daterange": {
+   "killed_mutants_tried": 12,
+   "noticed": 11,
+   "inputs": 60000
+  },
+  "timeutils.decimal_relative_time": {
+   "killed_mutants_tried": 12,
+   "noticed": 10,
+   "inputs": 20000
+  },
+  "timeutils.isoparse": {
+   "killed_mutants_tried": 12,
+   "noticed": 12,
+   "inputs": 60000
+  },
+  "timeutils.parse_timedelta": {
+   "killed_mutants_tried": 12,
+   "noticed": 12,
+   "inputs": 120000
+  },
+  "timeutils.relative_time": {
+   "killed_mutants_tried": 12,
+   "noticed": 12,
+   "inputs": 20000
+  },
+  "urlutils.find_all_links": {
+   "killed_mutants_tried": 12,
+   "noticed": 12,
+   "inputs": 20000
+  },
+  "urlutils.parse_url": {
+   "killed_mutants_tried": 12,
+   "noticed": 12,
+   "inputs": 20000
+  },
+  "urlutils.unquote": {
+   "killed_mutants_tried": 12,
+   "noticed": 11,
+   "inputs": 90000
+  },
+  "urlutils.unquote_to_bytes": {
+   "killed_mutants_tried": 12,
+   "noticed": 12,
+   "inputs": 90000
+  },
+  "urlutils.URL.get_authority": {
+   "killed_mutants_tried": 12,
+   "noticed": 12,
+   "inputs": 20000
+  }
+ },
+ "survivors": {
+  "boltons.strutils.x_args2cmd__mutmut_3": {
+   "alive_in_reps": 3,
+   "inputs": 30000,
+   "difference": null
+  },
+  "boltons.strutils.x_args2cmd__mutmut_4": {
+   "alive_in_reps": 3,
+   "inputs": 30000,
+   "difference": null
+  },
+  "boltons.strutils.x_ellipsize__mutmut_15": {
+   "alive_in_reps": 3,
+   "inputs": 120000,
+   "difference": null
+  },
+  "boltons.strutils.x_ellipsize__mutmut_22": {
+   "alive_in_reps": 3,
+   "inputs": 120000,
+   "difference": null
+  },
+  "boltons.strutils.x_ellipsize__mutmut_25": {
+   "alive_in_reps": 3,
+   "inputs": 120000,
+   "difference": null
+  },
+  "boltons.strutils.x_ellipsize__mutmut_46": {
+   "alive_in_reps": 3,
+   "inputs": 120000,
+   "difference": null
+  },
+  "boltons.strutils.x_ellipsize__mutmut_47": {
+   "alive_in_reps": 3,
+   "inputs": 120000,
+   "difference": null
+  },
+  "boltons.strutils.x_ellipsize__mutmut_49": {
+   "alive_in_reps": 3,
+   "inputs": 120000,
+   "difference": null
+  },
+  "boltons.strutils.x_format_int_list__mutmut_19": {
+   "alive_in_reps": 3,
+   "inputs": 40000,
+   "difference": null
+  },
+  "boltons.strutils.x_format_int_list__mutmut_41": {
+   "alive_in_reps": 3,
+   "inputs": 40000,
+   "difference": null
+  },
+  "boltons.strutils.x_format_int_list__mutmut_49": {
+   "alive_in_reps": 3,
+   "inputs": 40000,
+   "difference": null
+  },
+  "boltons.strutils.x_pluralize__mutmut_18": {
+   "alive_in_reps": 3,
+   "inputs": 132630,
+   "difference": null
+  },
+  "boltons.strutils.x_pluralize__mutmut_31": {
+   "alive_in_reps": 3,
+   "inputs": 132630,
+   "difference": null
+  },
+  "boltons.strutils.x_singularize__mutmut_16": {
+   "alive_in_reps": 3,
+   "inputs": 132630,
+   "difference": null
+  },
+  "boltons.strutils.x_singularize__mutmut_27": {
+   "alive_in_reps": 3,
+   "inputs": 132630,
+   "difference": null
+  },
+  "boltons.timeutils.x_daterange__mutmut_106": {
+   "alive_in_reps": 3,
+   "inputs": 60000,
+   "difference": null
+  },
+  "boltons.timeutils.x_daterange__mutmut_66": {
+   "alive_in_reps": 3,
+   "inputs": 60000,
+   "difference": null
+  },
+  "boltons.timeutils.x_daterange__mutmut_68": {
+   "alive_in_reps": 3,
+   "inputs": 60000,
+   "difference": null
+  },
+  "boltons.timeutils.x_daterange__mutmut_87": {
+   "alive_in_reps": 3,
+   "inputs": 60000,
+   "difference": null
+  },
+  "boltons.timeutils.x_daterange__mutmut_89": {
+   "alive_in_reps": 3,
+   "inputs": 60000,
+   "difference": null
+  },
+  "boltons.timeutils.x_decimal_relative_time__mutmut_6": {
+   "alive_in_reps": 2,
+   "inputs": 20000,
+   "difference": null
+  },
+  "boltons.timeutils.x_isoparse__mutmut_13": {
+   "alive_in_reps": 3,
+   "inputs": 60000,
+   "difference": null
+  },
+  "boltons.timeutils.x_isoparse__mutmut_21": {
+   "alive_in_reps": 3,
+   "inputs": 60000,
+   "difference": null
+  },
+  "boltons.timeutils.x_isoparse__mutmut_34": {
+   "alive_in_reps": 3,
+   "inputs": 60000,
+   "difference": null
+  },
+  "boltons.timeutils.x_isoparse__mutmut_69": {
+   "alive_in_reps": 3,
+   "inputs": 60000,
+   "difference": null
+  },
+  "boltons.timeutils.x_parse_timedelta__mutmut_17": {
+   "alive_in_reps": 3,
+   "inputs": 120000,
+   "difference": [
+    "[\"E3se+ 6h8\", \"ValueError: invalid time value for unit 'h': '+ 6'\"]",
+    "[\"E3se+ 6h8\", \"ValueError: None\"]"
+   ]
+  },
+  "boltons.timeutils.x_parse_timedelta__mutmut_18": {
+   "alive_in_reps": 3,
+   "inputs": 120000,
+   "difference": [
+    "[\"E3se+ 6h8\", \"ValueError: invalid time value for unit 'h': '+ 6'\"]",
+    "[\"E3se+ 6h8\", \"TypeError: unsupported operand type(s) for /: 'str' and 'tuple'\"]"
+   ]
+  },
+  "boltons.timeutils.x_parse_timedelta__mutmut_19": {
+   "alive_in_reps": 3,
+   "inputs": 120000,
+   "difference": [
+    "[\"E3se+ 6h8\", \"ValueError: invalid time value for unit 'h': '+ 6'\"]",
+    "[\"E3se+ 6h8\", \"ValueError: XXinvalid time value for unit 'h': '+ 6'XX\"]"
+   ]
+  },
+  "boltons.timeutils.x_parse_timedelta__mutmut_20": {
+   "alive_in_reps": 3,
+   "inputs": 120000,
+   "difference": [
+    "[\"E3se+ 6h8\", \"ValueError: invalid time value for unit 'h': '+ 6'\"]",
+    "[\"E3se+ 6h8\", \"ValueError: unsupported format character 'R' (0x52) at index 29\"]"
+   ]
+  },
+  "boltons.timeutils.x_relative_time__mutmut_10": {
+   "alive_in_reps": 3,
+   "inputs": 20000,
+   "difference": null
+  },
+  "boltons.urlutils.x_find_all_links__mutmut_28": {
+   "alive_in_reps": 3,
+   "inputs": 20000,
+   "difference": null
+  },
+  "boltons.urlutils.x_parse_url__mutmut_6": {
+   "alive_in_reps": 3,
+   "inputs": 20000,
+   "difference": null
+  },
+  "boltons.urlutils.x_parse_url__mutmut_7": {
+   "alive_in_reps": 3,
+   "inputs": 20000,
+   "difference": null
+  },
+  "boltons.urlutils.x_parse_url__mutmut_8": {
+   "alive_in_reps": 3,
+   "inputs": 20000,
+   "difference": null
+  },
+  "boltons.urlutils.x_parse_url__mutmut_9": {
+   "alive_in_reps": 3,
+   "inputs": 20000,
+   "difference": null
+  },
+  "boltons.urlutils.x_unquote__mutmut_10": {
+   "alive_in_reps": 3,
+   "inputs": 90000,
+   "difference": null
+  },
+  "boltons.urlutils.x_unquote__mutmut_2": {
+   "alive_in_reps": 3,
+   "inputs": 90000,
+   "difference": null
+  },
+  "boltons.urlutils.x_unquote_to_bytes__mutmut_6": {
+   "alive_in_reps": 3,
+   "inputs": 90000,
+   "difference": null
+  },
+  "boltons.urlutils.xǁURLǁget_authority__mutmut_25": {
+   "alive_in_reps": 3,
+   "inputs": 20000,
+   "difference": null
+  },
+  "boltons.urlutils.xǁURLǁget_authority__mutmut_27": {
+   "alive_in_reps": 3,
+   "inputs": 20000,
+   "difference": null
+  }
+ }
+}
